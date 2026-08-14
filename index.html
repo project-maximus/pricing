@@ -151,6 +151,24 @@ a{color:inherit;text-decoration:none;}
 .rmrow p{font-size:13px;color:#333;line-height:1.45;max-width:72ch;}
 @media(max-width:820px){.catalog{grid-template-columns:1fr;}.pstep::after{display:none;}}
 .hide{display:none;}
+
+/* booking modal */
+.bmodal-overlay{position:fixed;inset:0;background:rgba(11,11,11,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;opacity:0;pointer-events:none;transition:opacity .18s;}
+.bmodal-overlay.open{opacity:1;pointer-events:auto;}
+.bmodal{background:var(--paper);border-radius:20px;max-width:420px;width:100%;padding:28px 26px 26px;position:relative;transform:translateY(10px);transition:transform .18s;}
+.bmodal-overlay.open .bmodal{transform:translateY(0);}
+.bmodal-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:none;background:var(--bg);font-size:18px;line-height:1;cursor:pointer;color:var(--muted);}
+.bmodal-plan{display:inline-block;background:var(--red);color:#fff;font-family:var(--disp);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:30px;margin-bottom:14px;}
+.bmodal h3{font-size:20px;font-weight:900;text-transform:uppercase;margin-bottom:6px;}
+.bmodal-sub{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.5;}
+.bmodal label{display:block;font-family:var(--disp);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-bottom:6px;margin-top:14px;}
+.bmodal label:first-of-type{margin-top:0;}
+.bmodal input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--sans);font-size:14px;background:var(--bg);}
+.bmodal input:focus{outline:none;border-color:var(--ink);}
+.bmodal .cta{display:block;width:100%;margin-top:20px;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:13.5px;letter-spacing:.03em;text-align:center;padding:13px;border-radius:44px;background:var(--red);color:#fff;cursor:pointer;transition:.18s;border:2px solid var(--red);-webkit-appearance:none;appearance:none;}
+.bmodal .cta:hover{background:var(--red2);border-color:var(--red2);}
+.bmodal .cta:disabled{opacity:.6;cursor:default;background:var(--red);border-color:var(--red);}
+.bmodal-error{color:var(--red);font-size:12.5px;margin-top:10px;display:none;}
 @media(max-width:820px){
   .cards{grid-template-columns:1fr;}
   .pcard .desc{min-height:0;}
@@ -217,7 +235,7 @@ a{color:inherit;text-decoration:none;}
         <li>Content Studio (CMS)</li>
         <li>Mobile-first + SEO basics</li>
       </ul>
-      <div class="cta">Select Starter</div>
+      <div class="cta" onclick="openBookingModal('The Build (one-time)','Starter','$349')">Select Starter</div>
     </div>
     <div class="pcard feat">
       <div class="ribbon">★ Most founders start here</div>
@@ -232,7 +250,7 @@ a{color:inherit;text-decoration:none;}
         <li>Newsletter + referral engine</li>
         <li>2 revision rounds</li>
       </ul>
-      <div class="cta">Select Pro</div>
+      <div class="cta" onclick="openBookingModal('The Build (one-time)','Pro','$649')">Select Pro</div>
     </div>
     <div class="pcard ghost">
       <h3>Signature</h3>
@@ -246,7 +264,7 @@ a{color:inherit;text-decoration:none;}
         <li>Advanced SEO + priority delivery</li>
         <li>3 revision rounds</li>
       </ul>
-      <div class="cta">Select Signature</div>
+      <div class="cta" onclick="openBookingModal('The Build (one-time)','Signature','$1,249')">Select Signature</div>
     </div>
   </div>
 
@@ -320,7 +338,7 @@ a{color:inherit;text-decoration:none;}
         <li>Small edits &amp; fixes</li>
         <li>Monthly health snapshot</li>
       </ul>
-      <div class="cta">Choose Care</div>
+      <div class="cta" onclick="openBookingModal('Monthly Partner','Care','$89/mo')">Choose Care</div>
     </div>
     <div class="pcard feat">
       <div class="ribbon">★ Best value</div>
@@ -335,7 +353,7 @@ a{color:inherit;text-decoration:none;}
         <li>EN↔ES video subtitles / dubbing</li>
         <li>Dashboard + monthly strategy call</li>
       </ul>
-      <div class="cta">Choose Growth</div>
+      <div class="cta" onclick="openBookingModal('Monthly Partner','Growth','$169/mo')">Choose Growth</div>
     </div>
     <div class="pcard ghost">
       <h3>Scale</h3>
@@ -349,7 +367,7 @@ a{color:inherit;text-decoration:none;}
         <li>Weekly 30-min strategy call</li>
         <li>AI automations &amp; agents</li>
       </ul>
-      <div class="cta">Choose Scale</div>
+      <div class="cta" onclick="openBookingModal('Monthly Partner','Scale','$299/mo')">Choose Scale</div>
     </div>
   </div>
 
@@ -467,6 +485,28 @@ a{color:inherit;text-decoration:none;}
 <div class="foot"><span>iSpotGlobal × Maxxlab</span><span>maxxlab.tech · admin@maxxlab.tech</span></div>
 </main>
 
+<!-- Booking modal -->
+<div class="bmodal-overlay" id="bmodalOverlay">
+  <div class="bmodal">
+    <button class="bmodal-close" type="button" onclick="closeBookingModal()" aria-label="Close">&times;</button>
+    <div class="bmodal-plan" id="bmodalPlan"></div>
+    <h3>Let's get you on the calendar</h3>
+    <p class="bmodal-sub">Tell us who to reach — we'll notify our team and get a call booked.</p>
+    <form id="bookingForm" onsubmit="submitBooking(event)">
+      <label for="bkName">Full name</label>
+      <input type="text" id="bkName" required>
+      <label for="bkEmail">Email</label>
+      <input type="email" id="bkEmail" required>
+      <label for="bkCompany">Company <span style="text-transform:none;font-weight:500;">(optional)</span></label>
+      <input type="text" id="bkCompany">
+      <button type="submit" class="cta" id="bkSubmitBtn">Continue to booking &rarr;</button>
+      <p class="bmodal-error" id="bkError"></p>
+    </form>
+  </div>
+</div>
+
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script>
 function showTab(which){
   ['build','partner','assets'].forEach(function(k){
@@ -474,6 +514,102 @@ function showTab(which){
     document.getElementById('tab-'+k).classList.toggle('on', k===which);
   });
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── Plan selection → booking modal → notify admin+client → Calendly ──────────
+var FORMS_API = 'https://forms.maxxlab.tech/api/submit';
+var CALENDLY_URL = 'https://calendly.com/admin-maxxlab/30min';
+
+var selectedPlan = null;
+var bmodalOverlay = document.getElementById('bmodalOverlay');
+
+function openBookingModal(category, name, price){
+  selectedPlan = { category: category, name: name, price: price };
+  document.getElementById('bmodalPlan').textContent = name + ' — ' + price;
+  document.getElementById('bkError').style.display = 'none';
+  document.getElementById('bookingForm').reset();
+  bmodalOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('bkName').focus();
+}
+
+function closeBookingModal(){
+  bmodalOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+bmodalOverlay.addEventListener('click', function(e){
+  if (e.target === bmodalOverlay) closeBookingModal();
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && bmodalOverlay.classList.contains('open')) closeBookingModal();
+});
+
+// Calendly's widget.js loads async — on a fast submit it may not be ready
+// yet, so poll briefly before giving up and falling back to a confirmation.
+function openCalendly(name, email, attempt){
+  attempt = attempt || 0;
+  if (window.Calendly) {
+    Calendly.initPopupWidget({
+      url: CALENDLY_URL,
+      prefill: {
+        name: name,
+        email: email,
+        customAnswers: { a1: selectedPlan.name + ' (' + selectedPlan.price + ')' }
+      }
+    });
+    return;
+  }
+  if (attempt < 20) {
+    setTimeout(function(){ openCalendly(name, email, attempt + 1); }, 150);
+    return;
+  }
+  alert('Thanks, ' + name.split(' ')[0] + '! We got your request for the ' + selectedPlan.name + ' plan and will reach out shortly to schedule a call.');
+}
+
+function submitBooking(e){
+  e.preventDefault();
+  var name = document.getElementById('bkName').value.trim();
+  var email = document.getElementById('bkEmail').value.trim();
+  var company = document.getElementById('bkCompany').value.trim();
+  var btn = document.getElementById('bkSubmitBtn');
+  var errEl = document.getElementById('bkError');
+  errEl.style.display = 'none';
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+
+  var note = 'Interested in the ' + selectedPlan.name + ' plan (' + selectedPlan.price + ', ' + selectedPlan.category + ')' + (company ? ' — Company: ' + company : '');
+
+  fetch(FORMS_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      formSlug: 'ispot-pricing-call',
+      senderName: name,
+      senderEmail: email,
+      senderNote: note,
+      data: {
+        planCategory: selectedPlan.category,
+        planName: selectedPlan.name,
+        planPrice: selectedPlan.price,
+        company: company
+      }
+    })
+  })
+  .then(function(res){ if (!res.ok) throw new Error('Request failed'); })
+  .then(function(){
+    closeBookingModal();
+    btn.textContent = 'Continue to booking →';
+    btn.disabled = false;
+
+    openCalendly(name, email);
+  })
+  .catch(function(){
+    errEl.textContent = 'Something went wrong sending your request — please try again, or email admin@maxxlab.tech directly.';
+    errEl.style.display = 'block';
+    btn.textContent = 'Continue to booking →';
+    btn.disabled = false;
+  });
 }
 </script>
 </body>
