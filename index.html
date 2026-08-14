@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iSpotGlobal × Maxxlab — Investment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#ED1C24; --red2:#c9111a; --ink:#0B0B0B; --ink2:#1c1c1c;
+  --paper:#ffffff; --bg:#f5f4f2; --line:#e7e4de; --muted:#6d6a64; --pink:#fbdce0;
+  --disp:'Archivo','Helvetica Neue',Arial,sans-serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4,.disp{font-family:var(--disp);letter-spacing:-.02em;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px;}
+a{color:inherit;text-decoration:none;}
+.red{color:var(--red);}
+
+/* top bar */
+.topbar{height:8px;background:var(--red);}
+.masthead{padding:30px 0 8px;}
+.masthead .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.logo{font-family:var(--disp);font-weight:900;font-size:24px;text-transform:uppercase;display:inline-flex;align-items:center;}
+.logo .lx{color:var(--red);position:relative;padding:0 1px;}
+.logo .lx::after{content:"";position:absolute;left:-2px;right:-2px;top:46%;height:3px;background:var(--red);transform:rotate(-18deg);}
+.chip{border:1.5px solid var(--ink);border-radius:40px;padding:6px 18px;font-family:var(--disp);font-size:11px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;}
+
+/* hero */
+.hero{padding:26px 0 8px;}
+.hero h1{font-size:clamp(38px,7vw,68px);font-weight:900;text-transform:uppercase;line-height:.92;}
+.hero .rule{height:5px;width:120px;background:var(--red);margin:16px 0 16px;border-radius:3px;}
+.hero p{font-size:16px;color:var(--ink2);max-width:64ch;}
+.hero p b{font-weight:700;}
+
+/* model strip */
+.model{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;}
+.mstep{flex:1;min-width:220px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;}
+.mstep .mn{font-family:var(--disp);font-weight:900;font-size:20px;color:#fff;background:var(--ink);width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;}
+.mstep.a .mn{background:var(--ink);} .mstep.b .mn{background:var(--red);}
+.mstep h4{font-family:var(--disp);font-size:15px;font-weight:800;text-transform:uppercase;}
+.mstep p{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45;}
+
+/* tabs */
+.tabs{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:50px;padding:5px;margin:30px 0 6px;gap:4px;}
+.tab{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.03em;padding:11px 22px;border-radius:40px;border:none;background:none;cursor:pointer;color:var(--muted);transition:.18s;white-space:nowrap;}
+.tab.on{background:var(--ink);color:#fff;}
+.tab .sm{display:block;font-size:9.5px;font-weight:600;letter-spacing:.06em;opacity:.7;margin-top:2px;}
+.tabnote{font-size:13.5px;color:var(--muted);margin:10px 0 4px;}
+.tabnote b{color:var(--ink);font-weight:700;}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;}
+.pcard{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:26px 22px 24px;display:flex;flex-direction:column;position:relative;transition:transform .18s,box-shadow .18s;}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(0,0,0,.35);}
+.pcard.feat{background:var(--ink);color:#fff;border-color:var(--ink);}
+.pcard.feat .desc{color:#c9c6c0;} .pcard.feat .unit{color:#b9b6b0;} .pcard.feat li{color:#e7e4de;}
+.pcard .ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-family:var(--disp);font-weight:800;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:30px;white-space:nowrap;}
+.pcard h3{font-size:24px;font-weight:900;text-transform:uppercase;}
+.pcard .desc{font-size:13px;color:var(--muted);margin-top:3px;min-height:34px;}
+.pcard .price{display:flex;align-items:flex-start;gap:2px;margin-top:14px;font-family:var(--disp);}
+.pcard .price .cur{font-size:20px;font-weight:700;margin-top:8px;}
+.pcard .price .amt{font-size:46px;font-weight:900;line-height:.9;letter-spacing:-.03em;}
+.pcard .unit{font-family:var(--disp);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:6px;}
+.pcard ul{list-style:none;margin:18px 0 20px;display:flex;flex-direction:column;gap:9px;flex:1;}
+.pcard li{font-size:13.5px;padding-left:24px;position:relative;line-height:1.35;}
+.pcard li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;background:var(--red);}
+.pcard li::after{content:"";position:absolute;left:4px;top:9px;width:5px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg);}
+.pcard .cta{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:13.5px;letter-spacing:.03em;text-align:center;padding:13px;border-radius:44px;background:var(--red);color:#fff;cursor:pointer;transition:.18s;border:2px solid var(--red);}
+.pcard .cta:hover{background:var(--red2);border-color:var(--red2);}
+.pcard.feat .cta{background:#fff;color:var(--ink);border-color:#fff;}
+.pcard.feat .cta:hover{background:var(--red);color:#fff;border-color:var(--red);}
+.pcard.ghost .cta{background:transparent;color:var(--ink);border-color:var(--ink);}
+.pcard.ghost .cta:hover{background:var(--ink);color:#fff;}
+
+/* comparison table */
+.tablecard{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin-top:30px;}
+.thead{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;background:var(--ink);color:#fff;}
+.thead .th{padding:16px 18px;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:13px;text-align:center;}
+.thead .th.feat{background:var(--red);}
+.thead .th.lbl{text-align:left;font-size:12px;letter-spacing:.1em;color:#c9c6c0;font-weight:700;display:flex;align-items:center;}
+.thead .th .pp{font-size:11px;font-weight:600;opacity:.85;display:block;margin-top:2px;text-transform:none;letter-spacing:0;}
+.grp{background:var(--bg);padding:11px 18px;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:11.5px;letter-spacing:.08em;color:var(--red);border-top:1px solid var(--line);}
+.trow{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;border-top:1px solid var(--line);}
+.trow .td{padding:13px 18px;font-size:13.5px;text-align:center;display:flex;align-items:center;justify-content:center;}
+.trow .td.name{justify-content:flex-start;text-align:left;font-weight:500;color:var(--ink2);}
+.trow .td.feat{background:#fdeff0;}
+.trow .td .yes{width:20px;height:20px;border-radius:50%;background:var(--red);display:inline-flex;align-items:center;justify-content:center;}
+.trow .td .yes::after{content:"";width:6px;height:10px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(40deg);margin-top:-2px;}
+.trow .td .no{color:#c3bfb8;font-size:16px;}
+.trow .td .val{font-family:var(--disp);font-weight:800;font-size:14px;}
+.trow .td .val.hot{color:var(--red);}
+
+/* offer banner */
+.offer{margin-top:26px;background:linear-gradient(100deg,var(--red),#7c0d13 70%,#0b0b0b);color:#fff;border-radius:18px;padding:22px 26px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+.offer .tag{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.05em;background:#fff;color:var(--ink);padding:8px 14px;border-radius:30px;white-space:nowrap;}
+.offer p{font-size:14.5px;line-height:1.5;flex:1;min-width:240px;}
+.offer p b{color:#ffd7d9;}
+
+.footnote{font-size:12px;color:var(--muted);margin:22px 0 44px;font-style:italic;}
+.foot{border-top:1px solid var(--line);padding:20px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--disp);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);}
+
+/* content studio band */
+.studio{background:var(--ink);color:#fff;border-radius:20px;padding:26px 28px;margin-top:30px;position:relative;overflow:hidden;}
+.studio::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(237,28,36,.5),transparent 65%);pointer-events:none;}
+.studio .st-badge{display:inline-block;background:var(--red);color:#fff;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.08em;padding:6px 14px;border-radius:30px;margin-bottom:12px;position:relative;z-index:2;}
+.studio h3{font-size:26px;font-weight:900;text-transform:uppercase;position:relative;z-index:2;}
+.studio p{font-size:14px;color:#dcdad5;line-height:1.55;margin-top:8px;max-width:82ch;position:relative;z-index:2;}
+.studio p b{color:#fff;}
+.studio .st-ai{color:#f3c9cb;}
+.studio .st-ai b{color:#fff;}
+.st-extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;position:relative;z-index:2;}
+.st-extra > div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px;}
+.st-extra b{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:14px;display:block;margin-bottom:4px;color:#fff;}
+.st-extra span{font-size:12.5px;color:#c9c6c0;line-height:1.45;}
+@media(max-width:820px){.st-extra{grid-template-columns:1fr;}}
+/* asset engine */
+.tabs{flex-wrap:wrap;}
+.sech{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:22px;letter-spacing:-.01em;margin:30px 0 4px;}
+.aengine{background:var(--ink);color:#fff;border-radius:20px;padding:26px 28px;margin-top:22px;position:relative;overflow:hidden;}
+.aengine::after{content:"";position:absolute;right:-50px;top:-50px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(237,28,36,.55),transparent 65%);pointer-events:none;}
+.aengine .st-badge{display:inline-block;background:var(--red);color:#fff;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.08em;padding:6px 14px;border-radius:30px;margin-bottom:12px;position:relative;z-index:2;}
+.aengine h3{font-size:26px;font-weight:900;text-transform:uppercase;position:relative;z-index:2;}
+.aengine > p{font-size:14px;color:#dcdad5;line-height:1.55;margin-top:8px;max-width:84ch;position:relative;z-index:2;}
+.aengine > p b{color:#fff;}
+.pipe{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:2;}
+.pstep{flex:1;min-width:150px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px;position:relative;}
+.pstep .pn{font-family:var(--disp);font-weight:900;color:#ff6a70;font-size:13px;}
+.pstep h5{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:13px;margin:4px 0 5px;color:#fff;}
+.pstep p{font-size:11.5px;color:#c9c6c0;line-height:1.4;}
+.pstep::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--red);font-weight:900;font-size:16px;z-index:3;}
+.pstep:last-child::after{display:none;}
+.catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:14px;}
+.acat{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;}
+.acat h4{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.05em;color:var(--red);margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--ink);}
+.aitem{padding:8px 0;border-top:1px solid var(--line);}
+.aitem:first-of-type{border-top:none;}
+.aitem b{font-family:var(--disp);font-weight:700;font-size:14px;display:block;}
+.aitem span{font-size:12px;color:var(--muted);line-height:1.4;}
+.roadmap{margin-top:14px;position:relative;padding-left:26px;}
+.roadmap::before{content:"";position:absolute;left:6px;top:6px;bottom:14px;width:3px;background:var(--ink);}
+.rmrow{position:relative;padding:0 0 20px 22px;}
+.rmrow::before{content:"";position:absolute;left:-26px;top:3px;width:15px;height:15px;border-radius:50%;background:var(--red);border:3px solid var(--ink);}
+.rmrow .ph{font-family:var(--disp);text-transform:uppercase;font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--red);}
+.rmrow .pill{display:inline-block;font-family:var(--disp);font-weight:800;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:20px;margin-left:8px;background:var(--ink);color:#fff;vertical-align:middle;}
+.rmrow h5{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:16px;margin:3px 0 3px;}
+.rmrow p{font-size:13px;color:#333;line-height:1.45;max-width:72ch;}
+@media(max-width:820px){.catalog{grid-template-columns:1fr;}.pstep::after{display:none;}}
+.hide{display:none;}
+@media(max-width:820px){
+  .cards{grid-template-columns:1fr;}
+  .pcard .desc{min-height:0;}
+  .thead,.trow{grid-template-columns:1.4fr .9fr .9fr .9fr;}
+  .thead .th,.trow .td{padding:11px 8px;font-size:12px;}
+  .tscroll{overflow-x:auto;} .tablecard{min-width:560px;}
+  .tscroll{border-radius:20px;}
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="masthead"><div class="wrap">
+  <span class="logo"><img src="https://maxxlab.tech/assets/images/logo/maxlab-logo.png" alt="Maxlab" height="28"></span>
+  <span class="chip">Investment · 2026</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <h1>Launch once.<br><span class="red">Grow monthly.</span></h1>
+  <div class="rule"></div>
+  <p>Two simple decisions, not three confusing numbers. <b>Build</b> your bilingual platform once — then keep a <b>Monthly Partner</b> that actually grows it. Pair any Build with any Partner.</p>
+  <div class="model">
+    <div class="mstep a"><div class="mn">A</div><div><h4>The Build</h4><p>A one-time fee. We design and ship the platform — pages, templates, SEO, training.</p></div></div>
+    <div class="mstep b"><div class="mn">B</div><div><h4>The Monthly Partner</h4><p>A retainer. We run the growth every month — content, newsletter, clips, reporting.</p></div></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="tab-build" onclick="showTab('build')">The Build<span class="sm">One-time</span></button>
+    <button class="tab" id="tab-partner" onclick="showTab('partner')">The Monthly Partner<span class="sm">Retainer</span></button>
+    <button class="tab" id="tab-assets" onclick="showTab('assets')">The Asset Engine<span class="sm">Signature &amp; Scale</span></button>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<!-- ================= BUILD ================= -->
+<section id="view-build">
+  <p class="tabnote"><b>The Build</b> — pick how much platform you launch with. Every tier is the same quality foundation; higher tiers add the signature interactions and growth hooks.</p>
+  <div class="cards">
+    <div class="pcard ghost">
+      <h3>Starter</h3>
+      <p class="desc">Live, bilingual, done right.</p>
+      <div class="price"><span class="cur">$</span><span class="amt">349</span></div>
+      <div class="unit">one-time build</div>
+      <ul>
+        <li>5 core pages · EN &amp; ES</li>
+        <li>2 reusable templates</li>
+        <li>Content Studio (CMS)</li>
+        <li>Mobile-first + SEO basics</li>
+      </ul>
+      <div class="cta">Select Starter</div>
+    </div>
+    <div class="pcard feat">
+      <div class="ribbon">★ Most founders start here</div>
+      <h3>Pro</h3>
+      <p class="desc">The full platform + growth hooks.</p>
+      <div class="price"><span class="cur">$</span><span class="amt">649</span></div>
+      <div class="unit">one-time build</div>
+      <ul>
+        <li>9 pages · 5 templates · EN &amp; ES</li>
+        <li>Playbooks &amp; Course pages</li>
+        <li>Weekly Recap “unboxing”</li>
+        <li>Newsletter + referral engine</li>
+        <li>2 revision rounds</li>
+      </ul>
+      <div class="cta">Select Pro</div>
+    </div>
+    <div class="pcard ghost">
+      <h3>Signature</h3>
+      <p class="desc">Everything, both looks.</p>
+      <div class="price"><span class="cur">$</span><span class="amt">1,249</span></div>
+      <div class="unit">one-time build</div>
+      <ul>
+        <li>2 design directions delivered</li>
+        <li>AI integrations, automations &amp; agents</li>
+        <li>Asset library — first wave built</li>
+        <li>Advanced SEO + priority delivery</li>
+        <li>3 revision rounds</li>
+      </ul>
+      <div class="cta">Select Signature</div>
+    </div>
+  </div>
+
+  <div class="studio">
+    <div class="st-badge">Included in every Build</div>
+    <h3>Your own Content Studio</h3>
+    <p>A no-code admin where you run the whole platform yourself — publish and edit <b>Blog posts, Video interviews, Podcast episodes, the Inspiration Board, Playbooks, Courses and Recap issues</b>, manage your <b>Community, Users and Comments</b>, and switch everything <b>EN ⇄ ES</b>. Real control, zero developers.</p>
+    <p class="st-ai">Want it to run itself? On <b>Signature</b> (and the <b>Scale</b> partner) we layer in <b>AI integrations, automations and agentic workflows</b> — so drafting, repurposing, translating and publishing happen with a click.</p>
+    <div class="st-extra">
+      <div><b>Founder Playbooks</b><span>Step-by-step guides pulled straight from real interviews — free value that builds authority and grows the email list.</span></div>
+      <div><b>The Course</b><span>A bilingual, self-paced course built from 40+ founder interviews — a future paid product and a strong reason to subscribe.</span></div>
+    </div>
+  </div>
+
+  <div class="tscroll"><div class="tablecard">
+    <div class="thead">
+      <div class="th lbl">What's included</div>
+      <div class="th">Starter<span class="pp">$349</span></div>
+      <div class="th feat">Pro<span class="pp">$649</span></div>
+      <div class="th">Signature<span class="pp">$1,249</span></div>
+    </div>
+    <div class="grp">Foundation</div>
+    <div class="trow"><div class="td name">Bilingual EN / ES site</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Mobile-first, responsive design</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Click-to-edit publishing</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="grp">SEO &amp; technical launch</div>
+    <div class="trow"><div class="td name">SEO audit &amp; site analysis</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Bilingual keyword research</div><div class="td"><span class="val">10</span></div><div class="td feat"><span class="val hot">25</span></div><div class="td"><span class="val">50+</span></div></div>
+    <div class="trow"><div class="td name">On-page SEO — titles, meta, headers, alt, URLs</div><div class="td"><span class="val">Core</span></div><div class="td feat"><span class="val hot">All pages</span></div><div class="td"><span class="val">All pages</span></div></div>
+    <div class="trow"><div class="td name">Schema / structured-data markup</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Sitemap + robots.txt</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Redirects &amp; 404 handling</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Search Console + GA4 setup</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Google Business Profile setup</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Page-speed optimization</div><div class="td"><span class="val">Basic</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="val">Advanced</span></div></div>
+    <div class="grp">Your platform</div>
+    <div class="trow"><div class="td name">Self-serve Content Studio (CMS)</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">AI integrations, automations &amp; agents</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="grp">Pages &amp; templates</div>
+    <div class="trow"><div class="td name">Core pages (EN &amp; ES)</div><div class="td"><span class="val">5</span></div><div class="td feat"><span class="val hot">9</span></div><div class="td"><span class="val">9</span></div></div>
+    <div class="trow"><div class="td name">Reusable brand templates</div><div class="td"><span class="val">2</span></div><div class="td feat"><span class="val hot">5</span></div><div class="td"><span class="val">5 +</span></div></div>
+    <div class="trow"><div class="td name">Founder Playbooks page</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Course page</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Design directions</div><div class="td"><span class="val">2</span></div><div class="td feat"><span class="val hot">2</span></div><div class="td"><span class="val">2</span></div></div>
+    <div class="grp">Signature interactions</div>
+    <div class="trow"><div class="td name">Weekly Recap “unboxing”</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Interactive template gallery</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Expandable resources toolbox</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="grp">Built-in growth</div>
+    <div class="trow"><div class="td name">Newsletter signup funnel</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Referral leaderboard</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">AI interview → clips workflow set-up</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="grp">Delivery</div>
+    <div class="trow"><div class="td name">Revision rounds</div><div class="td"><span class="val">1</span></div><div class="td feat"><span class="val hot">2</span></div><div class="td"><span class="val">3</span></div></div>
+    <div class="trow"><div class="td name">Priority delivery</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="yes"></span></div></div>
+  </div></div>
+</section>
+
+<!-- ================= PARTNER ================= -->
+<section id="view-partner" class="hide">
+  <p class="tabnote"><b>The Monthly Partner</b> — this is the retainer, spelled out. Not “maintenance” — a fractional growth team that ships real work every month. Cancel anytime after the minimum term.</p>
+  <div class="cards">
+    <div class="pcard ghost">
+      <h3>Care</h3>
+      <p class="desc">Kept live &amp; current.</p>
+      <div class="price"><span class="cur">$</span><span class="amt">89</span></div>
+      <div class="unit">/ month · 3-mo min</div>
+      <ul>
+        <li>Hosting, security &amp; backups</li>
+        <li>2 content pieces published /mo</li>
+        <li>Small edits &amp; fixes</li>
+        <li>Monthly health snapshot</li>
+      </ul>
+      <div class="cta">Choose Care</div>
+    </div>
+    <div class="pcard feat">
+      <div class="ribbon">★ Best value</div>
+      <h3>Growth</h3>
+      <p class="desc">We grow the audience.</p>
+      <div class="price"><span class="cur">$</span><span class="amt">169</span></div>
+      <div class="unit">/ month · 6-mo</div>
+      <ul>
+        <li>Everything in Care</li>
+        <li>Weekly newsletter produced &amp; sent</li>
+        <li>4 AI short-form clips /mo</li>
+        <li>EN↔ES video subtitles / dubbing</li>
+        <li>Dashboard + monthly strategy call</li>
+      </ul>
+      <div class="cta">Choose Growth</div>
+    </div>
+    <div class="pcard ghost">
+      <h3>Scale</h3>
+      <p class="desc">Your fractional growth team.</p>
+      <div class="price"><span class="cur">$</span><span class="amt">299</span></div>
+      <div class="unit">/ month · 12-mo</div>
+      <ul>
+        <li>Everything in Growth</li>
+        <li>8+ content pieces &amp; 8 clips /mo</li>
+        <li>12–14 branded assets built /mo</li>
+        <li>Weekly 30-min strategy call</li>
+        <li>AI automations &amp; agents</li>
+      </ul>
+      <div class="cta">Choose Scale</div>
+    </div>
+  </div>
+
+  <div class="tscroll"><div class="tablecard">
+    <div class="thead">
+      <div class="th lbl">What we do every month</div>
+      <div class="th">Care<span class="pp">$89/mo</span></div>
+      <div class="th feat">Growth<span class="pp">$169/mo</span></div>
+      <div class="th">Scale<span class="pp">$299/mo</span></div>
+    </div>
+    <div class="grp">Keep it live</div>
+    <div class="trow"><div class="td name">Managed hosting, security &amp; backups</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Uptime monitoring</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Edits &amp; fixes</div><div class="td"><span class="val">Monthly</span></div><div class="td feat"><span class="val hot">Priority</span></div><div class="td"><span class="val">Priority+</span></div></div>
+    <div class="grp">Content, shipped for you</div>
+    <div class="trow"><div class="td name">Posts / interviews published /mo</div><div class="td"><span class="val">2</span></div><div class="td feat"><span class="val hot">4</span></div><div class="td"><span class="val">8+</span></div></div>
+    <div class="trow"><div class="td name">Bilingual formatting, on-brand</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="grp">Newsletter &amp; social</div>
+    <div class="trow"><div class="td name">Weekly newsletter produced &amp; sent</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">AI short-form clips /mo</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="val hot">4</span></div><div class="td"><span class="val">8</span></div></div>
+    <div class="trow"><div class="td name">EN↔ES video subtitles / dubbing</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="grp">Grow &amp; report</div>
+    <div class="trow"><div class="td name">Referral program managed</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Growth dashboard</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="val hot">Monthly</span></div><div class="td"><span class="val">Monthly</span></div></div>
+    <div class="trow"><div class="td name">Strategy call</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="val hot">30 min/mo</span></div><div class="td"><span class="val">30 / week</span></div></div>
+    <div class="trow"><div class="td name">AI automations &amp; agents (in-platform)</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="grp">Search &amp; visibility (SEO)</div>
+    <div class="trow"><div class="td name">Keyword rank tracking</div><div class="td"><span class="val">10 kw</span></div><div class="td feat"><span class="val hot">25 kw</span></div><div class="td"><span class="val">50+ kw</span></div></div>
+    <div class="trow"><div class="td name">On-page SEO on new content</div><div class="td"><span class="yes"></span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Technical check — speed, links, errors</div><div class="td"><span class="val">Quarterly</span></div><div class="td feat"><span class="val hot">Monthly</span></div><div class="td"><span class="val">Monthly</span></div></div>
+    <div class="trow"><div class="td name">Backlink / guest-post outreach</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="val hot">2 / mo</span></div><div class="td"><span class="val">5 / mo</span></div></div>
+    <div class="trow"><div class="td name">Google Business Profile + reviews</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Local directory listings</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Monthly SEO &amp; growth report</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="yes"></span></div><div class="td"><span class="val">Advanced</span></div></div>
+    <div class="grp">Asset engine — library building</div>
+    <div class="trow"><div class="td name">New iSpot-branded assets built /mo</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="val">12–14</span></div></div>
+    <div class="trow"><div class="td name">Financial models + Figma pitch decks</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="val">2–3 /mo</span></div></div>
+    <div class="trow"><div class="td name">Startup OS templates</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="val">4–5 /mo</span></div></div>
+    <div class="trow"><div class="td name">Cap-table templates</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="val">3–4 /mo</span></div></div>
+    <div class="trow"><div class="td name">Fundraising OS + resource kits</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Checklists, tool lists, guides &amp; AI briefings</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="val">4–5 /mo</span></div></div>
+    <div class="trow"><div class="td name">Lead-magnets &amp; giveaways</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Investor list &amp; database updates</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="yes"></span></div></div>
+    <div class="trow"><div class="td name">Academy videos / course modules</div><div class="td"><span class="no">—</span></div><div class="td feat"><span class="no">—</span></div><div class="td"><span class="yes"></span></div></div>
+  </div></div>
+
+  <p class="footnote" style="margin-top:16px">The <b>Asset Engine</b> (Scale) is the library-building work — see the third tab for the full roadmap of what we source, engineer and brand for you each month.</p>
+</section>
+
+<!-- ================= ASSET ENGINE ================= -->
+<section id="view-assets" class="hide">
+  <p class="tabnote"><b>The Asset Engine</b> — why Signature &amp; Scale are worth more: we don't fill a template, we build her a library. Every asset below is <b>sourced, engineered through R&amp;D, fact-checked, edited and rebranded</b> to iSpotGlobal — in both languages.</p>
+
+  <div class="aengine">
+    <div class="st-badge">Exclusive to Signature &amp; Scale</div>
+    <h3>We don't fill templates. We build the library.</h3>
+    <p>Your Templates and Resources hubs aren't stock downloads — each one is real work. On <b>Signature</b> we ship the first wave at launch; on <b>Scale</b> we expand and refresh the library every month. Here's exactly how each asset is made:</p>
+    <p style="margin-top:12px">Right now these exist as vetted <b>sample examples</b> (we'll walk you through them on request). On <b>Scale</b> we populate, draft, craft and compile them into full <b>iSpot-branded versions</b> — <b>12–14 fresh assets a month</b>: financial models, Figma pitch decks, Startup&nbsp;OS kits, cap tables, fundraising kits, must-have checklists, software-recommendation lists, guidebooks and personalized AI briefings for your community. Each ships in multiple formats — reused across newsletters, blogs and landing pages — fuel for SEO and keyword rankings, giveaways and lead-magnets, built with the same <b>R&amp;D, design and craft you're seeing in these very documents</b>.</p>
+    <div class="pipe">
+      <div class="pstep"><div class="pn">01</div><h5>Source</h5><p>Research the best-in-class reference and the real founder need.</p></div>
+      <div class="pstep"><div class="pn">02</div><h5>Engineer · R&amp;D</h5><p>Build the deck, model, OS or database from scratch.</p></div>
+      <div class="pstep"><div class="pn">03</div><h5>Edit &amp; verify</h5><p>Fact-check numbers, tighten copy, pressure-test it.</p></div>
+      <div class="pstep"><div class="pn">04</div><h5>Rebrand</h5><p>Restyle to iSpotGlobal — EN &amp; ES.</p></div>
+      <div class="pstep"><div class="pn">05</div><h5>Publish</h5><p>Wire into the hub as a gated lead-magnet.</p></div>
+    </div>
+  </div>
+
+  <h3 class="sech">The library we build</h3>
+  <div class="catalog">
+    <div class="acat"><h4>Fundraising Templates</h4>
+      <div class="aitem"><b>Bilingual Pitch Deck</b><span>100+ investor-approved slides, EN &amp; ES.</span></div>
+      <div class="aitem"><b>Fundraising OS</b><span>A Notion system to run a raise end-to-end.</span></div>
+      <div class="aitem"><b>Financial Model</b><span>A guided Google Sheets / Excel model.</span></div>
+      <div class="aitem"><b>Figma Pitch Deck Kit</b><span>100+ slides &amp; components in Figma.</span></div>
+    </div>
+    <div class="acat"><h4>Startup Templates</h4>
+      <div class="aitem"><b>Startup OS</b><span>50+ templates to launch &amp; scale.</span></div>
+      <div class="aitem"><b>Bilingual Investor List</b><span>Curated investors, filterable by region.</span></div>
+      <div class="aitem"><b>Cap Table Template</b><span>Free Sheets / Excel cap table.</span></div>
+      <div class="aitem"><b>First-Gen Fundraising Bundle</b><span>All templates + the course, one download.</span></div>
+    </div>
+    <div class="acat"><h4>Resources &amp; Tools</h4>
+      <div class="aitem"><b>Startup Playbooks</b><span>Step-by-step deep dives to launch &amp; grow.</span></div>
+      <div class="aitem"><b>iSpotGlobal Academy</b><span>A growing library of founder videos.</span></div>
+      <div class="aitem"><b>Find Your Investor</b><span>A free bilingual investor database.</span></div>
+      <div class="aitem"><b>Founder Stories</b><span>Real founders share what they learned.</span></div>
+    </div>
+    <div class="acat"><h4>Pitch Deck &amp; Fundraising</h4>
+      <div class="aitem"><b>Pitch Deck, Explained</b><span>How-to for every slide, with real examples.</span></div>
+      <div class="aitem"><b>Investor Pitch Training</b><span>Practice with 100+ real investor questions.</span></div>
+      <div class="aitem"><b>Fundraising Checklist</b><span>50+ steps to get an investment.</span></div>
+      <div class="aitem"><b>Fundraising Guide</b><span>A free ebook, in both languages.</span></div>
+    </div>
+  </div>
+
+  <h3 class="sech">The build roadmap</h3>
+  <div class="roadmap">
+    <div class="rmrow"><span class="ph">At launch</span><span class="pill">Signature</span><h5>The first wave, live on day one</h5><p>Bilingual Pitch Deck, Fundraising OS and the Investor List — built, branded and wired into your hubs, so there's real value the moment you go live.</p></div>
+    <div class="rmrow"><span class="ph">Month 1–2</span><span class="pill" style="background:var(--red)">Scale</span><h5>The fundraising toolkit</h5><p>Financial Model, Cap Table and the First-Gen Bundle engineered; the Academy seeded with its first videos.</p></div>
+    <div class="rmrow"><span class="ph">Month 3–4</span><span class="pill" style="background:var(--red)">Scale</span><h5>Playbooks &amp; training</h5><p>Startup OS, the Playbooks library and Investor Pitch Training researched, written and published — bilingual.</p></div>
+    <div class="rmrow"><span class="ph">Month 5–6</span><span class="pill" style="background:var(--red)">Scale</span><h5>The fundraising vault</h5><p>Pitch Deck Examples, the Fundraising Guide ebook and the Checklist — turning the hub into a destination founders bookmark.</p></div>
+    <div class="rmrow" style="padding-bottom:0"><span class="ph">Every month after</span><span class="pill" style="background:var(--red)">Scale</span><h5>It never stops growing</h5><p><b>12–14 new iSpot-branded assets every month</b> — financial models, Figma decks, Startup OS kits, cap tables, checklists, tool lists, guides and personalized AI briefings — plus refreshes and re-localization. Reused across newsletters, blogs and pages to drive SEO, giveaways and lead-magnets. The library compounds your authority and your list.</p></div>
+  </div>
+
+  <p class="footnote" style="margin-top:22px">Each asset doubles as a lead-magnet and a reason to subscribe or refer. This is the work that makes Signature &amp; Scale pay for themselves.</p>
+</section>
+
+<div class="offer">
+  <span class="tag">Founder's offer</span>
+  <p>Referred by Berin: sign within <b>14 days</b> and your <b>first month of Partner is on us.</b></p>
+</div>
+
+<p class="footnote">Figures in USD, anchored to current mid-market benchmarks — starting lines, not ceilings. Final scope and number confirmed together on our call.</p>
+
+<div class="foot"><span>iSpotGlobal × Maxxlab</span><span>maxxlab.tech · admin@maxxlab.tech</span></div>
+</main>
+
+<script>
+function showTab(which){
+  ['build','partner','assets'].forEach(function(k){
+    document.getElementById('view-'+k).classList.toggle('hide', k!==which);
+    document.getElementById('tab-'+k).classList.toggle('on', k===which);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
